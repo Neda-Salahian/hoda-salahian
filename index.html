@@ -367,6 +367,54 @@ footer a:hover{color:var(--on)}
 .top .lang{border-color:rgba(255,255,255,.7)}
 .top .lang:hover{background:#fff;color:#131416}
 .top a:focus-visible,.top button:focus-visible{outline-color:#fff}
+
+/* compact mobile menu */
+.burger{display:none}
+@media (max-width:639px){
+  html{scroll-padding-top:76px}
+  .bar.wrap{position:relative;flex-wrap:nowrap;height:64px;padding-block:0;gap:8px}
+  .bar .logo{order:0;margin-inline-end:auto}
+  .bar .lang{order:1;min-width:44px;padding:3px 12px}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:6px;order:2;width:44px;height:44px;padding:0 9px;background:none;border:0}
+  .burger i{display:block;width:26px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .2s}
+  .burger.open i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger.open i:nth-child(2){opacity:0}
+  .burger.open i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .bar .menu{order:3;position:absolute;top:100%;inset-inline:10px;width:auto;flex-direction:column;gap:0;font-size:17px;margin-top:8px;padding:10px;background:#131416;border:1px solid #2c3034;border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
+  .bar .menu.open{visibility:visible;opacity:1;transform:none}
+  .bar .menu a{min-height:50px;padding:0 16px;border-radius:14px}
+  .bar .menu a::after{display:none}
+  .bar .menu a:active{background:#262a2e}
+}
+/* hover effects */
+.menu a,.lang,.tags span,.contact li,.soon,.hero-card,footer a,.logo,.contact .mail{transition:color .3s,background .3s,box-shadow .35s,transform .35s,opacity .3s,letter-spacing .3s}
+.hero-main img,.hero-side .sm,.hero-side .sm img,.split .pic img,.arch img,.contact .pic img,.gal img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s,box-shadow .5s}
+.star{display:inline-block;transition:transform .9s}
+.gal button:active img{transform:scale(1.03)}
+.btn:active,.lang:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .top .menu a{padding:6px 12px;border-radius:999px}
+  .menu{gap:8px}
+  .top .menu a:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+  .menu:hover a:not(:hover){opacity:.55}
+  .top .logo:hover{opacity:.75}
+  .hero-main:hover img{box-shadow:0 36px 80px -28px rgba(20,24,28,.55);filter:saturate(1.08) contrast(1.03)}
+  .hero-main:hover .hero-card{transform:translateY(-8px)}
+  .hero-side .sm:hover{box-shadow:0 36px 80px -28px rgba(20,24,28,.6)}
+  .hero-side .sm:hover img,.split .pic:hover img,.arch:hover img,.contact .pic:hover img{transform:scale(1.06)}
+  .band:hover .star{transform:rotate(180deg) scale(1.15)}
+  .artist.bg-photo::before,.contact.bg-photo::before{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .artist.bg-photo:hover::before,.contact.bg-photo:hover::before{transform:scale(1.05)}
+  .tags span:hover{background:#131416;color:#fff;transform:translateY(-3px)}
+  .gal:hover button:not(:hover) img{filter:grayscale(.65) brightness(.6)}
+  .gal button:hover img{transform:scale(1.07)}
+  .works .soon:hover{border-color:#8b9298;transform:translateY(-4px)}
+  .contact li:hover{background:#131416;color:#fff;transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(20,24,28,.6)}
+  .contact li:hover span:first-child{color:#c4c8cc}
+  .contact .mail:hover{transform:translateY(-2px);opacity:.7}
+  footer .fl a:hover{transform:translateY(-2px)}
+  .btn:hover{background:#3a4046}
+}
 </style>
 </head>
 <body class="fa">
@@ -504,15 +552,24 @@ const Star=()=>html`<span class="star">✦</span>`;
 
 /* ---------- pieces ---------- */
 function Header({t,lang,setLang}){
+  const [open,setOpen]=useState(false);
+  const close=()=>setOpen(false);
+  useEffect(()=>{
+    if(!open)return;
+    const k=e=>{if(e.key==="Escape")close()}, c=e=>{if(!e.target.closest(".top"))close()};
+    addEventListener("keydown",k);document.addEventListener("click",c);
+    return()=>{removeEventListener("keydown",k);document.removeEventListener("click",c)};
+  },[open]);
   return html`<header class="top"><div class="wrap bar">
-    <a href="#top" class="logo">${t.name}</a>
-    <nav class="menu">
+    <a href="#top" class="logo" onClick=${close}>${t.name}</a>
+    <nav id="menu" class=${"menu"+(open?" open":"")} onClick=${e=>e.target.closest("a")&&close()}>
       <a href="#about">${t.nav.about}</a>
       <a href="#artist">${t.bioT}</a>
       <a href="#works">${t.nav.works}</a>
       <a href="#contact">${t.nav.contact}</a>
     </nav>
     <button class="lang" onClick=${()=>setLang(lang==="fa"?"en":"fa")} aria-label="Switch language">${t.lang}</button>
+    <button class=${"burger"+(open?" open":"")} onClick=${()=>setOpen(!open)} aria-expanded=${open} aria-controls="menu" aria-label=${lang==="fa"?"منو":"Menu"}><i/><i/><i/></button>
   </div></header>`;
 }
 
