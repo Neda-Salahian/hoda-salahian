@@ -368,23 +368,14 @@ footer a:hover{color:var(--on)}
 .top .lang:hover{background:#fff;color:#131416}
 .top a:focus-visible,.top button:focus-visible{outline-color:#fff}
 
-/* compact mobile menu */
-.burger{display:none}
+/* mobile menu: one centered row, even spacing */
 @media (max-width:639px){
-  html{scroll-padding-top:76px}
-  .bar.wrap{position:relative;flex-wrap:nowrap;height:64px;padding-block:0;gap:8px}
-  .bar .logo{order:0;margin-inline-end:auto}
-  .bar .lang{order:1;min-width:44px;padding:3px 12px}
-  .burger{display:flex;flex-direction:column;justify-content:center;gap:6px;order:2;width:44px;height:44px;padding:0 9px;background:none;border:0}
-  .burger i{display:block;width:26px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .2s}
-  .burger.open i:nth-child(1){transform:translateY(8px) rotate(45deg)}
-  .burger.open i:nth-child(2){opacity:0}
-  .burger.open i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-  .bar .menu{order:3;position:absolute;top:100%;inset-inline:10px;width:auto;flex-direction:column;gap:0;font-size:17px;margin-top:8px;padding:10px;background:#131416;border:1px solid #2c3034;border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
-  .bar .menu.open{visibility:visible;opacity:1;transform:none}
-  .bar .menu a{min-height:50px;padding:0 16px;border-radius:14px}
-  .bar .menu a::after{display:none}
-  .bar .menu a:active{background:#262a2e}
+  html{scroll-padding-top:116px}
+  .bar.wrap{flex-wrap:wrap;height:auto;padding:8px 18px 4px;gap:0 10px}
+  .bar .logo{order:1;margin-inline-end:auto}
+  .bar .lang{order:2}
+  .bar .menu{order:3;width:100%;justify-content:center;gap:clamp(12px,5.6vw,30px)}
+  .bar .menu a{white-space:nowrap}
 }
 /* hover effects */
 .menu a,.lang,.tags span,.contact li,.soon,.hero-card,footer a,.logo,.contact .mail{transition:color .3s,background .3s,box-shadow .35s,transform .35s,opacity .3s,letter-spacing .3s}
@@ -415,6 +406,13 @@ footer a:hover{color:var(--on)}
   footer .fl a:hover{transform:translateY(-2px)}
   .btn:hover{background:#3a4046}
 }
+@media (max-width:639px){
+  .top .bar .menu a{padding:6px 0}
+  .top .bar .menu a:hover{background:none}
+  .bar .menu{gap:clamp(10px,5.6vw,30px)}
+  body.en .bar .menu{gap:clamp(9px,4.6vw,28px)}
+}
+@media (max-width:300px){body.en .menu{font-size:11px}}
 </style>
 </head>
 <body class="fa">
@@ -552,24 +550,15 @@ const Star=()=>html`<span class="star">✦</span>`;
 
 /* ---------- pieces ---------- */
 function Header({t,lang,setLang}){
-  const [open,setOpen]=useState(false);
-  const close=()=>setOpen(false);
-  useEffect(()=>{
-    if(!open)return;
-    const k=e=>{if(e.key==="Escape")close()}, c=e=>{if(!e.target.closest(".top"))close()};
-    addEventListener("keydown",k);document.addEventListener("click",c);
-    return()=>{removeEventListener("keydown",k);document.removeEventListener("click",c)};
-  },[open]);
   return html`<header class="top"><div class="wrap bar">
-    <a href="#top" class="logo" onClick=${close}>${t.name}</a>
-    <nav id="menu" class=${"menu"+(open?" open":"")} onClick=${e=>e.target.closest("a")&&close()}>
+    <a href="#top" class="logo">${t.name}</a>
+    <nav class="menu">
       <a href="#about">${t.nav.about}</a>
       <a href="#artist">${t.bioT}</a>
       <a href="#works">${t.nav.works}</a>
       <a href="#contact">${t.nav.contact}</a>
     </nav>
     <button class="lang" onClick=${()=>setLang(lang==="fa"?"en":"fa")} aria-label="Switch language">${t.lang}</button>
-    <button class=${"burger"+(open?" open":"")} onClick=${()=>setOpen(!open)} aria-expanded=${open} aria-controls="menu" aria-label=${lang==="fa"?"منو":"Menu"}><i/><i/><i/></button>
   </div></header>`;
 }
 
@@ -651,7 +640,7 @@ function Contact({t}){
         <li><span>${t.loc}</span><span>${t.locV}</span></li>
       </ul>
     </div>
-    <div class="pic rv d1"><img src=${IMG+"hodasalahian-1"+V} alt=${t.name} loading="lazy"/></div>
+    <div class="pic rv d1"><img src=${IMG+"hodasalahian-contact"+V} alt=${t.name} loading="lazy"/></div>
   </div></section>`;
 }
 
