@@ -337,13 +337,6 @@ body.en .sub h3{font-size:28px}
 @media (max-width:300px){.menu{font-size:11.5px}}
 /* alternating black sections: statement, works, footer */
 :root{--night:#131416;--night2:#1f2225;--on:#fff;--on2:#f4f5f6;--on3:#c4c8cc}
-.band{color:var(--on)}
-.band::before{background:radial-gradient(620px 440px at 10% 100%,rgba(255,255,255,.07),transparent 70%),radial-gradient(520px 400px at 95% 0,rgba(255,255,255,.09),transparent 70%),var(--night)}
-.band .big{color:var(--on)}
-.band .big-p{color:var(--on2)}
-.band .star{color:#c9ced2}
-.band .ttl::before,.band .ttl::after{background:#3b4045}
-.band .pic{box-shadow:0 30px 70px -30px #000}
 .works{margin:32px 32px 0;border-radius:calc(var(--r) * 1.7);color:var(--on);background:radial-gradient(700px 480px at 92% 4%,rgba(255,255,255,.08),transparent 70%),radial-gradient(640px 460px at 4% 70%,rgba(255,255,255,.05),transparent 70%),var(--night);padding-bottom:96px}
 .works .label{color:var(--on3)}
 .works .sub p{color:var(--on2)}
@@ -413,6 +406,53 @@ footer a:hover{color:var(--on)}
   body.en .bar .menu{gap:clamp(9px,4.6vw,28px)}
 }
 @media (max-width:300px){body.en .menu{font-size:11px}}
+
+/* full texts; order: bio dark, statement light, works dark, drawings light, personal dark */
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:6px 22px;border:1px solid currentColor;border-radius:999px;background:none;font-size:15.5px;transition:background .3s,color .3s,transform .3s}
+.more span{display:inline-block;line-height:1;transform:translateY(-3px);transition:transform .3s}
+.more.open span{transform:translateY(4px) rotate(180deg)}
+.more:active{transform:scale(.97)}
+.txt [hidden]{display:none}
+.artist.bg-photo{color:var(--on);margin-top:32px}
+.artist.bg-photo::after{background:rgba(19,20,22,.9)}
+.artist .label{color:var(--on3)}
+.artist p{color:var(--on2)}
+.artist .tags span{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border-color:rgba(255,255,255,.22)}
+.arch{border-color:rgba(255,255,255,.14)}
+.band .star{color:#8b9298}
+.intro{max-width:820px;margin:0 auto 52px;text-align:center}
+.intro h3{font-size:24px;font-weight:600;line-height:1.5}
+.works .intro p{color:var(--on2);font-size:18px;margin-top:14px}
+.works{margin-top:0;padding-bottom:72px}
+.draw{padding:96px 0}
+.draw .sub{margin-top:0}
+.draw .sub p{font-size:18px}
+.draw .label{display:block;font-size:15px}
+.personal{margin:0 32px;border-radius:calc(var(--r) * 1.7);padding:110px 0;color:var(--on);background:radial-gradient(760px 480px at 50% 0,rgba(255,255,255,.1),transparent 70%),radial-gradient(560px 420px at 100% 100%,rgba(255,255,255,.05),transparent 70%),var(--night)}
+.ps-head{text-align:center}
+.personal .label{display:block;color:var(--on3);font-size:15px}
+.personal .weight{font-size:clamp(34px,7vw,92px);font-weight:400;line-height:1.15;margin:14px 0 10px;overflow-wrap:break-word;transition:letter-spacing .9s}
+.personal h3{font-size:clamp(22px,2.6vw,30px);font-weight:600}
+.ps-body{max-width:820px;margin:44px auto 0}
+.personal p{color:var(--on2);font-size:18px;margin-top:16px}
+.personal .wip{margin-top:36px;padding:22px 24px;border:1px solid #373c41;border-radius:var(--r);text-align:center;color:var(--on3);font-size:16px}
+.personal button:focus-visible,.artist button:focus-visible{outline-color:#fff}
+@media (hover:hover) and (pointer:fine){
+  .more:hover{background:#131416;color:#fff;transform:translateY(-2px)}
+  .artist .more:hover,.works .more:hover,.personal .more:hover{background:#fff;color:#131416}
+  .artist .tags span:hover{background:#fff;color:#131416}
+  .personal:hover .weight{letter-spacing:.03em}
+  .draw .soon:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+  .draw .soon{transition:transform .35s,box-shadow .35s}
+}
+@media (max-width:920px){.draw{padding:72px 0}.personal{padding:80px 0}}
+@media (max-width:639px){.bar .menu{gap:clamp(7px,3.6vw,24px)}body.en .bar .menu{gap:clamp(7px,3vw,22px)}}
+@media (max-width:560px){.personal{margin:0 10px;padding:64px 0}.artist.bg-photo{margin-top:10px}.draw{padding:56px 0}.intro{margin-bottom:34px}}
+@media (max-width:400px){body.en .menu{font-size:13px}}
+@media (max-width:340px){body.en .menu{font-size:11.5px}}
+@media (max-width:300px){body.en .menu{font-size:10px}body.en .bar .menu{gap:5px}}
+@media (min-width:640px) and (max-width:920px){.menu{gap:12px}.top .menu a{padding-inline:6px}}
+@media (min-width:1600px){.personal{margin-inline:max(32px,calc((100vw - 1600px)/2))}}
 </style>
 </head>
 <body class="fa">
@@ -432,7 +472,7 @@ const IMG="images/",V=".jpg?v=4";
 const T={
 fa:{
   name:"هدی صلاحیان", role:"نقاش و هنرمند تجسمی", roleEn:"Painter & Visual Artist",
-  nav:{home:"خانه",about:"درباره",works:"آثار",contact:"ارتباط"},
+  nav:{bio:"بیوگرافی",st:"بیانیه",works:"آثار",ps:"مجموعه شخصی",contact:"ارتباط"},more:"ادامه متن",less:"بستن متن",
   lang:"EN",
   ann:"نقاشی آبرنگ · طراحی · مجموعه شخصی",
   stepsT:"رویکرد من",
@@ -464,12 +504,12 @@ fa:{
    "آبرنگ بخش مهمی از تجربه و فعالیت حرفه‌ای من در نقاشی را تشکیل می‌دهد. سال‌ها کار مستمر با این مدیوم، فرصتی برای شناخت ظرفیت‌های تکنیکی و بصری آن فراهم کرده است؛ از شفافیت و لطافت رنگ‌دانه‌ها تا شدت رنگ، لایه‌گذاری و امکان ایجاد کیفیت‌های متنوع در سطح تصویر.",
    "برای من، آبرنگ مدیومی ظریف و در عین حال چالش‌برانگیز است که کار با آن نیازمند شناخت دقیق ماده، آب، رنگ و کنترل رابطه میان آن‌هاست. تجربه کار با این مدیوم، بخش ارزشمندی از مسیر یادگیری و فعالیت حرفه‌ای من بوده و همچنان در کنار دیگر تجربه‌های هنری‌ام ادامه دارد.",
    "این مجموعه شامل آثاری است که در جریان تجربه و فعالیت حرفه‌ای من با آبرنگ شکل گرفته‌اند."]},
-  dr:{t:"طراحی‌ها و مطالعات بصری",k:"B. Drawings & Studies",p:[
+  dr:{t:"طراحی‌ها و مطالعات بصری",k:"Drawings & Studies",p:[
    "طراحی برای من فضایی برای آزمودن، کشف و توسعه ایده‌هاست؛ جایی که فکر، احساس و تجربه می‌توانند پیش از رسیدن به یک شکل نهایی، در قالب خط، فرم، بافت و ماده مورد بررسی قرار گیرند.",
    "این بخش مجموعه‌ای از طراحی‌ها، مطالعات اولیه، اتودها و تجربه‌های بصری را در بر می‌گیرد. برخی از این آثار به‌عنوان کارهایی مستقل شکل گرفته‌اند و برخی دیگر بخشی از فرایند جست‌وجو و توسعه ایده‌هایی هستند که ممکن است در ادامه به آثار دیگری تبدیل شوند.",
    "در این مطالعات، زغال و پاستل روغنی از جمله مواد مورد استفاده من هستند و گاهی اکریلیک نیز در کنار آن‌ها به کار گرفته می‌شود. آنچه این آثار را به یکدیگر پیوند می‌دهد، صرفاً نوع ماده یا تکنیک نیست، بلکه فرایند کشف و بررسی امکان‌های مختلف بیان بصری است.",
    "این مجموعه بازتابی از مسیر تجربه، آزمون و شکل‌گیری تدریجی زبان بصری من است."]},
-  ps:{t:"مجموعه شخصی",k:"C. Personal Collection",p:[
+  ps:{t:"مجموعه شخصی",k:"Personal Collection",p:[
    "این مجموعه از تأملات و تجربه‌های شخصی من درباره انسان و لایه‌های درونی زندگی شکل می‌گیرد. نقطه آغاز آن توجه به رنج‌ها، احساسات پنهان، سکوت‌ها و تجربه‌هایی است که گاهی در ظاهر دیده نمی‌شوند، اما در عمق وجود انسان حضور دارند.",
    "برای من، رنج تنها به یک اتفاق یا وضعیت مشخص محدود نیست. می‌تواند در خاطره‌ای باقی‌مانده، احساسی فروخورده، کشمکشی درونی یا تجربه‌ای باشد که امکان بیان کامل آن وجود نداشته است. این لایه‌های پنهان، موضوع جست‌وجو و تأمل من در این مجموعه هستند.",
    "اگرچه این آثار از تجربه‌ها و تأملات شخصی سرچشمه می‌گیرند، قصد ندارم آن‌ها را صرفاً به روایت فردی خود محدود کنم. علاقه‌مندم به کیفیت‌هایی نزدیک شوم که می‌توانند میان تجربه شخصی و تجربه مشترک انسانی ارتباط برقرار کنند؛ لحظاتی که مخاطب ممکن است در مواجهه با آن‌ها، بخشی از تجربه یا احساس خود را بازشناسد.",
@@ -484,7 +524,7 @@ fa:{
 },
 en:{
   name:"Hoda Salahian", role:"Painter & Visual Artist", roleEn:"Painter & Visual Artist",
-  nav:{home:"Home",about:"About",works:"Works",contact:"Contact"},
+  nav:{bio:"Biography",st:"Statement",works:"Works",ps:"Personal",contact:"Contact"},more:"Read more",less:"Show less",
   lang:"فا",
   ann:"Watercolor · Drawing · The Weight Within",
   stepsT:"How I work",
@@ -516,12 +556,12 @@ en:{
    "Watercolor forms an important part of my experience and professional practice in painting. Years of continuous work with this medium have allowed me to understand its technical and visual capacities — from the transparency and delicacy of pigments to colour intensity, layering and the many qualities it can bring to the surface of an image.",
    "For me, watercolor is a delicate yet demanding medium; working with it requires a precise understanding of material, water and colour, and control over the relationship between them. It has been a valuable part of my learning and professional journey, and it continues alongside my other artistic explorations.",
    "This collection brings together works created through my experience and professional practice in watercolor."]},
-  dr:{t:"Drawings & Visual Studies",k:"B. Drawings & Studies",p:[
+  dr:{t:"Drawings & Visual Studies",k:"Drawings & Studies",p:[
    "Drawing is, for me, a space for testing, discovering and developing ideas — a place where thought, feeling and experience can be explored through line, form, texture and material before arriving at a final shape.",
    "This section brings together drawings, preliminary studies, sketches and visual experiments. Some were made as independent works; others are part of a process of searching and developing ideas that may later grow into other works.",
    "In these studies I use charcoal and oil pastel, and sometimes acrylic alongside them. What connects these works is not simply the material or technique, but a process of discovering and examining different possibilities of visual expression.",
    "This collection reflects a path of experience, testing and the gradual formation of my visual language."]},
-  ps:{t:"Personal Collection",k:"C. Personal Collection",p:[
+  ps:{t:"Personal Collection",k:"Personal Collection",p:[
    "This collection grows out of my personal reflections and experiences about the human being and the inner layers of life. Its starting point is attention to suffering, hidden emotions, silences and experiences that are often invisible on the surface, yet present in the depths of our being.",
    "For me, suffering is not limited to a single event or situation. It can live in a lingering memory, a suppressed feeling, an inner conflict, or an experience that could never be fully expressed. These hidden layers are the subject of my search and reflection in this collection.",
    "Although these works come from personal experiences and reflections, I do not intend to confine them to my own story. I am interested in approaching qualities that can connect personal experience with shared human experience — moments in which viewers may recognise part of their own experience or feelings.",
@@ -548,16 +588,20 @@ function useReveal(dep){
 }
 const Star=()=>html`<span class="star">✦</span>`;
 
+function More({list,show=2,t,cls=""}){
+  const [open,setOpen]=useState(false), rest=list.slice(show);
+  return html`<div class="txt">
+    ${list.slice(0,show).map((p,i)=>html`<p key=${i} class=${cls}>${p}</p>`)}
+    ${rest.length>0&&html`<div hidden=${!open}>${rest.map((p,i)=>html`<p key=${i} class=${cls}>${p}</p>`)}</div>
+    <button class=${"more"+(open?" open":"")} aria-expanded=${open} onClick=${()=>setOpen(!open)}>${open?t.less:t.more}<span aria-hidden="true">⌄</span></button>`}
+  </div>`;
+}
+
 /* ---------- pieces ---------- */
 function Header({t,lang,setLang}){
   return html`<header class="top"><div class="wrap bar">
     <a href="#top" class="logo">${t.name}</a>
-    <nav class="menu">
-      <a href="#about">${t.nav.about}</a>
-      <a href="#artist">${t.bioT}</a>
-      <a href="#works">${t.nav.works}</a>
-      <a href="#contact">${t.nav.contact}</a>
-    </nav>
+    <nav class="menu"><a href="#artist">${t.nav.bio}</a><a href="#about">${t.nav.st}</a><a href="#works">${t.nav.works}</a><a href="#personal">${t.nav.ps}</a><a href="#contact">${t.nav.contact}</a></nav>
     <button class="lang" onClick=${()=>setLang(lang==="fa"?"en":"fa")} aria-label="Switch language">${t.lang}</button>
   </div></header>`;
 }
@@ -589,8 +633,7 @@ function About({t}){
       <div class="pic rv"><img src=${IMG+"hodasalahian-studio"+V} alt=${t.name} loading="lazy"/></div>
       <div class="rv d1">
         <div class="big">${t.stQuote}</div>
-        <p class="big-p">${t.st[0]}</p>
-        <p class="big-p">${t.st[2]}</p>
+        <${More} list=${t.st} t=${t} cls="big-p"/>
       </div>
     </div>
   </div></section>`;
@@ -603,8 +646,7 @@ function Artist({t}){
       <div class="label">${t.bioT}</div>
       <h3>${t.name}</h3>
       <div class="label">${t.roleEn}</div>
-      <p>${t.bio[0]}</p>
-      <p>${t.bio[1]}</p>
+      <${More} list=${t.bio} t=${t}/>
       <div class="tags">${t.media.map(m=>html`<span key=${m}>${m}</span>`)}</div>
     </div>
   </div></section>`;
@@ -613,13 +655,23 @@ function Artist({t}){
 function Works({t,fa,openLb}){
   return html`<section class="works" id="works"><div class="wrap">
     <div class="works-head rv"><span class="label">${t.wc.k}</span><h2>${t.collections}</h2></div>
+    <div class="intro rv"><h3>${t.wc.t}</h3><${More} list=${t.wc.p} show=${1} t=${t}/></div>
     <div class="gal">${WATER.map((id,i)=>html`<button key=${id} class=${"rv d"+(i%3)} onClick=${()=>openLb(WATER,i)} aria-label=${t.alts[id]}><img src=${IMG+id+V} alt=${t.alts[id]} loading="lazy"/></button>`)}</div>
 
-    <div class="sub">
-      <div class="rv"><span class="label">${t.dr.k}</span><h3>${t.dr.t}</h3><p>${t.dr.p[0]}</p></div>
-      <div class="soon rv d1"><b>${t.soonT}</b><p>${t.soonP}</p></div>
-    </div>
+  </div></section>`;
+}
 
+function Drawings({t}){
+  return html`<section class="draw" id="drawings"><div class="wrap sub">
+    <div class="rv"><span class="label">${t.dr.k}</span><h3>${t.dr.t}</h3><${More} list=${t.dr.p} t=${t}/></div>
+    <div class="soon rv d1"><b>${t.soonT}</b><p>${t.soonP}</p></div>
+  </div></section>`;
+}
+
+function Personal({t,fa}){
+  return html`<section class="personal" id="personal"><div class="wrap">
+    <div class="rv ps-head"><span class="label">${t.ps.k}</span><div class="weight" lang="en" dir="ltr">The Weight Within</div>${fa&&html`<h3>${t.ps.t}</h3>`}</div>
+    <div class="rv ps-body"><${More} list=${t.ps.p} t=${t}/><p class="wip">${t.wip}</p></div>
   </div></section>`;
 }
 
@@ -647,7 +699,7 @@ function Contact({t}){
 function Footer({t}){
   return html`<footer><div class="wrap">
     <span class="logo" style=${{fontSize:"16px"}}>${t.name}</span>
-    <div class="fl"><a href="#about">${t.nav.about}</a><a href="#artist">${t.bioT}</a><a href="#works">${t.nav.works}</a><a href="#contact">${t.nav.contact}</a><a href=${"mailto:"+EMAIL}>${t.email}</a><a href=${IG} target="_blank" rel="noopener">${t.ig}</a></div>
+    <div class="fl"><a href="#artist">${t.nav.bio}</a><a href="#about">${t.nav.st}</a><a href="#works">${t.nav.works}</a><a href="#personal">${t.nav.ps}</a><a href="#contact">${t.nav.contact}</a><a href=${"mailto:"+EMAIL}>${t.email}</a><a href=${IG} target="_blank" rel="noopener">${t.ig}</a></div>
     <span>© ${new Date().getFullYear()} · ${t.rights}</span>
   </div></footer>`;
 }
@@ -683,9 +735,11 @@ function App(){
     <${Header} t=${t} lang=${lang} setLang=${setLang}/>
     <main>
       <${Hero} t=${t} fa=${fa}/>
-      <${About} t=${t}/>
       <${Artist} t=${t}/>
+      <${About} t=${t}/>
       <${Works} t=${t} fa=${fa} openLb=${(list,i)=>setLb({list,i})}/>
+      <${Drawings} t=${t}/>
+      <${Personal} t=${t} fa=${fa}/>
       <${Contact} t=${t}/>
     </main>
     <${Footer} t=${t}/>
