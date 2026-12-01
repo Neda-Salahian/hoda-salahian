@@ -248,6 +248,7 @@ a:focus-visible,button:focus-visible{border-radius:var(--r-sm)}
 .contact-grid>*,.artist-grid>*,.split>*,.hero-grid>*,.sub>*{min-width:0}
 .lb img{max-height:min(80vh,80dvh)}
 .lb .c{direction:ltr}
+.split .pic img{object-position:center 10%}
 .lb .x{top:max(10px,env(safe-area-inset-top,0px))}
 @media (max-width:920px){
   .menu a,.fl a{display:inline-flex;align-items:center;min-height:44px}
@@ -496,7 +497,7 @@ function About({t}){
   return html`<section class="band" id="about"><div class="wrap">
     <div class="ttl rv"><${Star}/><span>${t.stT}</span><${Star}/></div>
     <div class="split">
-      <div class="pic rv"><img src=${IMG+"hodasalahian-9"+V} alt=${t.name} loading="lazy"/></div>
+      <div class="pic rv"><img src=${IMG+"hodasalahian-studio"+V} alt=${t.name} loading="lazy"/></div>
       <div class="rv d1">
         <div class="big">${t.stQuote}</div>
         <p class="big-p">${t.st[0]}</p>
