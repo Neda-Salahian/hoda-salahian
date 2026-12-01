@@ -566,3 +566,15 @@ footer{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 }
 .wp-top{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0V12C133 26 267 26 400 12S667 -2 800 12 1067 26 1200 12V0Z' fill='%23000'/%3E%3C/svg%3E") bottom/100% var(--w) no-repeat,linear-gradient(#000 0 0) top/100% calc(100% - var(--w) + 1px) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0V12C133 26 267 26 400 12S667 -2 800 12 1067 26 1200 12V0Z' fill='%23000'/%3E%3C/svg%3E") bottom/100% var(--w) no-repeat,linear-gradient(#000 0 0) top/100% calc(100% - var(--w) + 1px) no-repeat}
 body[data-page=works] footer{background:#24282b}
+
+/* photos alternate sides from section to section */
+@media (min-width:640px){
+  .split{grid-template-columns:1.2fr 1fr}
+  .split .pic{order:2}
+  .contact-grid{grid-template-columns:.8fr 1.2fr}
+  .contact .pic{order:-1}
+}
+@media (min-width:640px) and (max-width:920px){
+  .split{grid-template-columns:1fr .85fr}
+  .contact-grid{grid-template-columns:.75fr 1.25fr}
+}
