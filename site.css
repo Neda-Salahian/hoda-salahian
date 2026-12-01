@@ -515,3 +515,11 @@ body.fa .wp-text .weight{text-align:right}
 @media (max-width:340px){.tabs button{font-size:13.5px}}
 @media (min-width:1600px){.wp-gal{margin-inline:max(32px,calc((100vw - 1600px)/2))}}
 @media (prefers-reduced-motion:reduce){.panel,.mas button{animation:none!important}}
+
+/* home works: text and button only */
+.works.cta{padding:110px 0;text-align:center}
+.works.cta .star{color:#c9ced2;font-size:24px}
+.works.cta h2{font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.5;margin-top:10px}
+.works.cta p{color:var(--on2);font-size:18px;max-width:560px;margin:10px auto 34px}
+@media (hover:hover) and (pointer:fine){.works.cta:hover .star{transform:rotate(180deg) scale(1.15)}}
+@media (max-width:560px){.works.cta{padding:72px 0}}

@@ -156,7 +156,7 @@ function Hero({t,fa}){
         <div class="k">${t.roleEn}</div>
         <h2>${t.role}</h2>
         <p>${t.media.join(" · ")}</p>
-        <a class="btn" href="#works">${t.cta} ${fa?"←":"→"}</a>
+        <a class="btn" href="works.html">${t.cta} ${fa?"←":"→"}</a>
       </div>
     </div>
   </div></section>`;
@@ -188,13 +188,11 @@ function Artist({t}){
   </div></section>`;
 }
 
-function Works({t,fa,openLb}){
-  const list=WATER.slice(0,6);
-  return html`<section class="works" id="works"><div class="wrap">
-    <div class="works-head rv"><h2>${t.collections}</h2></div>
-    <div class="cols rv">${TABS.map(k=>html`<a key=${k} href=${"works.html#"+k}><b>${tabOf(t,k).t}</b><span aria-hidden="true">${fa?"←":"→"}</span></a>`)}</div>
-    <div class="gal even">${list.map((id,i)=>html`<button key=${id} class=${"rv d"+(i%3)} onClick=${()=>openLb(list,i)} aria-label=${t.alts[id]}><img src=${IMG+id+V} alt=${t.alts[id]} loading="lazy"/></button>`)}</div>
-    <div class="all rv"><a class="btn big-btn" href="works.html">${t.allWorks} <span aria-hidden="true">${fa?"←":"→"}</span></a></div>
+function Works({t,fa}){
+  return html`<section class="works cta" id="works"><div class="wrap rv">
+    <${Star}/><h2>${t.collections}</h2>
+    <p>${t.worksLead}</p>
+    <a class="btn big-btn" href="works.html">${t.allWorks} <span aria-hidden="true">${fa?"←":"→"}</span></a>
   </div></section>`;
 }
 
@@ -299,7 +297,7 @@ function App(){
       <${Hero} t=${t} fa=${fa}/>
       <${Artist} t=${t}/>
       <${About} t=${t}/>
-      <${Works} t=${t} fa=${fa} openLb=${openLb}/>
+      <${Works} t=${t} fa=${fa}/>
       <${Contact} t=${t}/>
     </main>`}
     <${Footer} t=${t}/>
