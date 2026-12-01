@@ -8,7 +8,14 @@
 <meta name="description" content="Hoda Salahian — painter and visual artist. Watercolor, drawings & visual studies, and the personal collection The Weight Within.">
 <link href="vendor/fonts.css?v=2" rel="stylesheet">
 <style>
-@font-face{font-family:IRMashhad;src:url(fonts/IRMashhad.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:112%;unicode-range:U+0600-065F,U+066A-06EF,U+06FA-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Parastoo;src:url(fonts/parastoo-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:115%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Parastoo;src:url(fonts/parastoo-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap;size-adjust:115%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Parastoo;src:url(fonts/parastoo-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;size-adjust:115%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Parastoo;src:url(fonts/parastoo-arabic-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:115%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Parastoo;src:url(fonts/parastoo-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:115%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Parastoo;src:url(fonts/parastoo-latin-500.woff2) format("woff2");font-weight:500;font-display:swap;size-adjust:115%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Parastoo;src:url(fonts/parastoo-latin-600.woff2) format("woff2");font-weight:600;font-display:swap;size-adjust:115%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Parastoo;src:url(fonts/parastoo-latin-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:115%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2212}
 :root{--cream:#f4f5f6;--cream2:#e6e8ea;--gold:#8b9298;--ink:#1c1c1c;--ink2:#3a3a3a;--muted:#666c72;--grey:#eceeef;--line:#dfe2e5;--dark:#222;--bg:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fff}}
 :root[data-theme="dark"]{--bg:#fff}
@@ -16,21 +23,21 @@
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 html,body{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.9;font-weight:400;-webkit-font-smoothing:antialiased}
-body.fa{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif}
-body.en{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;line-height:1.75}
+body.fa{font-family:Parastoo,Vazirmatn,system-ui,sans-serif}
+body.en{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;line-height:1.75}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-.serif{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-weight:500}
-body.fa .serif{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif}
+.serif{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-weight:500}
+body.fa .serif{font-family:Parastoo,Vazirmatn,system-ui,sans-serif}
 
 /* header */
 .top{position:sticky;top:0;z-index:30;background:var(--cream);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
-.logo{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-size:21px;font-weight:600;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
-body.fa .logo{font-family:IRMashhad,Vazirmatn,sans-serif;font-size:17px;font-weight:600}
+.logo{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-size:21px;font-weight:600;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+body.fa .logo{font-family:Parastoo,Vazirmatn,sans-serif;font-size:17px;font-weight:600}
 .menu{display:flex;gap:30px;font-size:14px}
 .menu a{color:var(--ink2);position:relative;padding:4px 0}
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s}
@@ -41,8 +48,8 @@ body.fa .logo{font-family:IRMashhad,Vazirmatn,sans-serif;font-size:17px;font-wei
 /* hero */
 .hero{background:var(--cream);position:relative}
 .hero-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:28px;padding-top:44px;padding-bottom:56px;align-items:start}
-.hero-side h1{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-size:clamp(34px,4vw,50px);font-weight:500;line-height:1.1;margin-bottom:14px}
-body.fa .hero-side h1{font-family:IRMashhad,Vazirmatn,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px)}
+.hero-side h1{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-size:clamp(34px,4vw,50px);font-weight:500;line-height:1.1;margin-bottom:14px}
+body.fa .hero-side h1{font-family:Parastoo,Vazirmatn,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px)}
 .kicker{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
 .hero-side p{font-size:14px;color:var(--ink2);max-width:320px;line-height:1.9}
 .hero-side .sm{margin-top:28px;aspect-ratio:4/3;overflow:hidden}
@@ -51,8 +58,8 @@ body.fa .hero-side h1{font-family:IRMashhad,Vazirmatn,sans-serif;font-weight:600
 .hero-main img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .hero-card{position:absolute;bottom:0;inset-inline-start:0;background:var(--cream2);padding:26px 28px 24px;width:min(340px,80%)}
 .hero-card .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hero-card h2{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-size:28px;font-weight:500;margin:6px 0 8px;line-height:1.2}
-body.fa .hero-card h2{font-family:IRMashhad,Vazirmatn,sans-serif;font-size:22px;font-weight:600}
+.hero-card h2{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-size:28px;font-weight:500;margin:6px 0 8px;line-height:1.2}
+body.fa .hero-card h2{font-family:Parastoo,Vazirmatn,sans-serif;font-size:22px;font-weight:600}
 .hero-card p{font-size:13.5px;color:var(--ink2)}
 .btn{display:inline-block;background:var(--ink);color:#fff;padding:10px 22px;font-size:13px;margin-top:16px}
 .btn:hover{background:#000}
@@ -63,8 +70,8 @@ body.fa .hero-card h2{font-family:IRMashhad,Vazirmatn,sans-serif;font-size:22px;
 .band>.wrap{position:relative;z-index:1}
 .ttl{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:60px}
 .ttl::before,.ttl::after{content:"";flex:1;max-width:200px;height:1px;background:var(--line)}
-.ttl span{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-size:clamp(30px,3.6vw,44px);font-weight:500;white-space:nowrap}
-body.fa .ttl span{font-family:IRMashhad,Vazirmatn,sans-serif;font-weight:600;font-size:clamp(24px,3vw,34px)}
+.ttl span{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-size:clamp(30px,3.6vw,44px);font-weight:500;white-space:nowrap}
+body.fa .ttl span{font-family:Parastoo,Vazirmatn,sans-serif;font-weight:600;font-size:clamp(24px,3vw,34px)}
 .star{color:var(--gold);font-size:18px}
 .split{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center}
 .split .pic{aspect-ratio:4/5;overflow:hidden}
@@ -78,8 +85,8 @@ body.fa .big{text-transform:none;font-weight:800}
 .artist-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:70px;align-items:center}
 .arch{aspect-ratio:4/5;border-radius:220px 220px 0 0;overflow:hidden;background:#d5d8db}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
-.label{font-size:13px;color:var(--muted);font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-style:normal}
-body.fa .label{font-family:IRMashhad,Vazirmatn,sans-serif;font-style:normal}
+.label{font-size:13px;color:var(--muted);font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-style:normal}
+body.fa .label{font-family:Parastoo,Vazirmatn,sans-serif;font-style:normal}
 .artist h3{font-size:clamp(26px,3vw,38px);font-weight:700;text-transform:uppercase;line-height:1.2;margin:10px 0 18px}
 body.fa .artist h3{text-transform:none;font-weight:800}
 .artist p{color:var(--ink2);margin-top:14px;font-size:15px}
@@ -98,28 +105,28 @@ body.fa .works-head h2{text-transform:none;font-weight:800}
 .gal button:hover img{transform:scale(1.04)}
 .gal button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .sub{margin-top:90px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.sub h3{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-size:36px;font-weight:500;line-height:1.2}
-body.fa .sub h3{font-family:IRMashhad,Vazirmatn,sans-serif;font-weight:700;font-size:28px}
+.sub h3{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-size:36px;font-weight:500;line-height:1.2}
+body.fa .sub h3{font-family:Parastoo,Vazirmatn,sans-serif;font-weight:700;font-size:28px}
 .sub p{color:var(--ink2);margin-top:14px;font-size:15px}
 .soon{border:1px dashed var(--line);padding:80px 24px;text-align:center;background:var(--cream)}
-.soon b{display:block;font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-style:normal;font-size:30px;font-weight:500}
-body.fa .soon b{font-family:IRMashhad,Vazirmatn,sans-serif;font-style:normal;font-size:24px}
+.soon b{display:block;font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-style:normal;font-size:30px;font-weight:500}
+body.fa .soon b{font-family:Parastoo,Vazirmatn,sans-serif;font-style:normal;font-size:24px}
 .soon p{color:var(--muted);font-size:14px;margin-top:6px}
 .dark{background:#161616;color:#eeeceb;padding:70px 40px;margin-top:90px}
-.dark .weight{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-style:normal;font-size:clamp(44px,7vw,96px);line-height:1;font-weight:400;direction:ltr;text-align:center}
+.dark .weight{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-style:normal;font-size:clamp(44px,7vw,96px);line-height:1;font-weight:400;direction:ltr;text-align:center}
 .dark p{color:#b8b4ae;text-align:center;max-width:620px;margin:16px auto 0;font-size:15px}
 .dark .soon{background:none;border-color:#333;margin-top:30px;padding:50px 20px}
 .dark .soon p{color:#8a8680}
 .quote{padding:90px 0;background:#111;color:#f1efec;text-align:center}
-.quote p{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-style:normal;font-size:clamp(26px,3.4vw,44px);line-height:1.4;max-width:900px;margin:0 auto}
-body.fa .quote p{font-family:IRMashhad,Vazirmatn,sans-serif;font-style:normal;font-size:clamp(22px,2.8vw,32px);font-weight:300;line-height:1.9}
+.quote p{font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-style:normal;font-size:clamp(26px,3.4vw,44px);line-height:1.4;max-width:900px;margin:0 auto}
+body.fa .quote p{font-family:Parastoo,Vazirmatn,sans-serif;font-style:normal;font-size:clamp(22px,2.8vw,32px);font-weight:300;line-height:1.9}
 
 /* contact */
 .contact{padding:110px 0;background:var(--cream)}
 .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:center}
 .contact h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;text-transform:uppercase;margin:8px 0 14px}
 body.fa .contact h2{text-transform:none;font-weight:800}
-.contact .mail{display:inline-block;font-family:IRMashhad,Vazirmatn,system-ui,sans-serif;font-style:normal;font-size:clamp(24px,3vw,38px);direction:ltr;margin-top:24px;overflow-wrap:anywhere;border-bottom:1px solid var(--ink)}
+.contact .mail{display:inline-block;font-family:Parastoo,Vazirmatn,system-ui,sans-serif;font-style:normal;font-size:clamp(24px,3vw,38px);direction:ltr;margin-top:24px;overflow-wrap:anywhere;border-bottom:1px solid var(--ink)}
 .contact ul{list-style:none;margin-top:30px;max-width:460px}
 .contact li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
 .contact li span:first-child{color:var(--muted)}
@@ -307,8 +314,8 @@ a:focus-visible,button:focus-visible{border-radius:var(--r-sm)}
   .band::before{inset-inline:max(32px,calc((100vw - 1600px)/2))}
 }
 
-/* IRMashhad everywhere, Vazirmatn as fallback */
-body,button,input{font-family:IRMashhad,Vazirmatn,system-ui,sans-serif}
+/* Parastoo everywhere, Vazirmatn as fallback */
+body,button,input{font-family:Parastoo,Vazirmatn,system-ui,sans-serif}
 body.en .logo{font-size:18px}
 body.en .hero-side h1,body.en .ttl span,body.en .sub h3,body.en .hero-card h2{font-weight:600}
 body.en .hero-side h1{font-size:clamp(28px,3.4vw,42px)}
