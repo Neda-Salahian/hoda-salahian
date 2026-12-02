@@ -148,7 +148,7 @@ function Hero({t,fa}){
       <div class="kicker">${fa?"از سال ۱۳۹۶":"Since 2017"}</div>
       <h1>${t.name}</h1>
       <p>${t.heroLead}</p>
-      <div class="sm"><img src=${IMG+"img-6"+V} alt=${t.alts["img-6"]}/></div>
+      <div class="sm"><img src=${IMG+"img-1"+V} alt=${t.alts["img-1"]}/></div>
     </div>
     <div class="hero-main rv d1">
       <img src=${IMG+"hodasalahian-hero"+V} alt=${t.name}/>
