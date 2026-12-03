@@ -2,7 +2,7 @@ const {useState,useEffect,useRef}=React;
 const html=htm.bind(React.createElement);
 const HOME=document.body.dataset.page==="works"?"index.html":"";
 
-const IMG="images/",V=".jpg?v=4";
+const IMG="images/",V=".jpg?v=5";
 
 /* ---------- content (fa from the artist's texts; en translated) ---------- */
 const T={
